@@ -2,8 +2,8 @@
 
 Public home page and privacy policy for the ذُخر (Zukhr) Android app, served by GitHub Pages:
 
-- Home (Arabic): https://amrcs92.github.io/zukhr-site/ · English: https://amrcs92.github.io/zukhr-site/en/
-- Privacy policy (Arabic): https://amrcs92.github.io/zukhr-site/privacy.html · English: https://amrcs92.github.io/zukhr-site/en/privacy.html
+- Home (Arabic): https://amrashraf.dev/zukhr-site/ · English: https://amrashraf.dev/zukhr-site/en/
+- Privacy policy (Arabic): https://amrashraf.dev/zukhr-site/privacy.html · English: https://amrashraf.dev/zukhr-site/en/privacy.html
 
 The app links to the Arabic privacy policy from its Settings screen, and the Google Play listing links to the same page.
 
