@@ -6,68 +6,201 @@
 <title>Zukhr · Authentic azkar and tasbeeh for Android</title>
 <meta name="description" content="An Arabic Android app for the daily azkar of the Sunnah: every zikr from a named source with its grade, spoken reminders, and it works offline.">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("zukhr-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);d.classList.add("js")})();</script>
 <style>
 @font-face { font-family: "Aref Ruqaa"; src: url("../assets/fonts/ArefRuqaa-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Noto Naskh Arabic"; src: url("../assets/fonts/NotoNaskhArabic-Variable.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
-:root { --emerald:#0F4C3A; --gold:#C99A3B; --bg:#F7F2E7; --surface:#FFFDF8; --border:#E2D8C4; --ink:#1D2B25; --muted:#4F5F57; --accent:#0F4C3A; --gold-text:#8A6520; }
-@media (prefers-color-scheme: dark) { :root { --bg:#0B1F18; --surface:#12302A; --border:#2B5A4B; --ink:#EDE6D6; --muted:#A9BDB3; --accent:#D8AE55; --gold-text:#D8AE55; } }
-* { box-sizing: border-box; }
+:root { --emerald:#0F4C3A; --bg:#F7F2E7; --surface:#FFFDF8; --border:#E2D8C4; --ink:#1D2B25; --muted:#4F5F57; --accent:#0F4C3A; --gold:#8A6520; --icon:#B8862B; --chip:#E9F0EA; --navbg:rgba(247,242,231,.92); color-scheme:light; }
+:root[data-theme="dark"] { --bg:#0B1F18; --surface:#12302A; --border:#2B5A4B; --ink:#EDE6D6; --muted:#A9BDB3; --accent:#D8AE55; --gold:#D8AE55; --icon:#D8AE55; --chip:#1A3D33; --navbg:rgba(11,31,24,.92); color-scheme:dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --bg:#0B1F18; --surface:#12302A; --border:#2B5A4B; --ink:#EDE6D6; --muted:#A9BDB3; --accent:#D8AE55; --gold:#D8AE55; --icon:#D8AE55; --chip:#1A3D33; --navbg:rgba(11,31,24,.92); color-scheme:dark; } }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body { margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Naskh Arabic", system-ui, sans-serif; font-size:18px; line-height:1.8; }
 a { color:var(--accent); }
-.wrap { max-width:960px; margin:0 auto; padding:0 20px; }
-header.top { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
-.brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); }
-.brand img { width:44px; height:44px; }
+:focus-visible { outline:3px solid var(--icon); outline-offset:2px; }
+.theming body, .theming body * { transition:background-color .5s ease, color .5s ease, border-color .5s ease !important; }
+.nb { white-space:nowrap; }
+.veil { position:fixed; inset:0; pointer-events:none; background:var(--bg); opacity:0; z-index:50; }
+.veil.blink { animation:blink .6s ease; }
+@keyframes blink { 0% { opacity:0; } 40% { opacity:.55; } 100% { opacity:0; } }
+.wrap { max-width:1120px; margin:0 auto; padding:0 32px; }
+.nav { position:sticky; top:0; z-index:20; background:var(--navbg); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+.nav-in { display:flex; align-items:center; gap:20px; height:72px; }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); }
+.brand img { width:40px; height:40px; }
 .brand span { font-family:"Aref Ruqaa", serif; font-size:30px; line-height:1; }
-nav a { margin-inline-start:18px; text-decoration:none; font-size:16px; }
-.hero { text-align:center; padding:48px 0 32px; }
-.hero img { width:120px; height:120px; }
-.hero h1 { font-family:"Aref Ruqaa", serif; font-size:64px; margin:12px 0 0; line-height:1.3; }
-.hero .tag { color:var(--gold-text); font-size:22px; margin:4px 0 16px; }
-.hero p.lead { max-width:640px; margin:0 auto 24px; color:var(--muted); }
-.store { display:inline-block; padding:12px 26px; border-radius:999px; background:var(--emerald); color:#F7F2E7; text-decoration:none; font-weight:700; }
-.store.soon { background:transparent; color:var(--accent); border:2px dashed var(--accent); }
-h2.section { text-align:center; font-family:"Aref Ruqaa", serif; font-size:34px; margin:40px 0 20px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
-.card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px; }
-.card svg { width:30px; height:30px; color:var(--gold); }
-.card h3 { margin:8px 0 4px; font-size:20px; }
+.links { display:flex; gap:4px; flex:1; margin-inline-start:12px; }
+.links a, .sheet a { text-decoration:none; color:var(--muted); font-size:16px; padding:6px 14px; border-radius:999px; }
+.links a:hover { color:var(--ink); }
+.links a.on, .sheet a.on { background:var(--chip); color:var(--accent); font-weight:700; }
+.tools { display:flex; align-items:center; gap:10px; }
+.lang { font-size:15px; text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:999px; }
+.tgl { width:44px; height:44px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--gold); cursor:pointer; padding:0; perspective:300px; }
+.coin { position:relative; display:block; width:100%; height:100%; transform-style:preserve-3d; transition:transform .6s cubic-bezier(.45,.05,.25,1); }
+:root[data-theme="dark"] .coin { transform:rotateY(180deg); }
+.face { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+.face.back { transform:rotateY(180deg); }
+.tg-ic { width:22px; height:22px; }
+.menuBtn { display:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--border); background:var(--surface); color:var(--ink); cursor:pointer; align-items:center; justify-content:center; padding:0; }
+.sheet { display:none; }
+html:not(.js) .tgl { display:none; }
+.hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:48px; align-items:center; padding:64px 0 40px; }
+.hero h1 { font-family:"Aref Ruqaa", serif; font-size:76px; line-height:1.25; margin:0; color:var(--accent); }
+.tag { color:var(--gold); font-size:24px; margin:0 0 14px; }
+.lead { color:var(--muted); margin:0 0 28px; max-width:560px; }
+.ctas { display:flex; gap:12px; flex-wrap:wrap; }
+.btn { display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:999px; font-weight:700; text-decoration:none; font-size:17px; }
+.btn.store { background:var(--emerald); color:#F7F2E7; }
+.btn.soon { border:2px dashed var(--accent); color:var(--accent); }
+.btn.ghost { border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.phone { justify-self:center; width:280px; border-radius:36px; padding:10px; background:#0E1512; box-shadow:0 30px 60px rgba(15,76,58,.18); }
+.phone img { display:block; width:100%; height:auto; border-radius:6% / 3.375%; }
+.phone .d { display:none; }
+:root[data-theme="dark"] .phone .l { display:none; }
+:root[data-theme="dark"] .phone .d { display:block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .phone .l { display:none; } :root:not([data-theme]) .phone .d { display:block; } }
+section.s { padding:56px 0 8px; scroll-margin-top:80px; }
+.s h2 { font-family:"Aref Ruqaa", serif; font-size:40px; text-align:center; margin:0 0 6px; }
+.s .sub { text-align:center; color:var(--muted); margin:0 auto 28px; max-width:640px; font-size:17px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:22px 24px; }
+.card .ic { width:30px; height:30px; color:var(--icon); }
+.card h3 { margin:10px 0 4px; font-size:20px; }
 .card p { margin:0; color:var(--muted); font-size:16px; }
-.doc { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:8px 28px 24px; margin:24px 0; }
+.shots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; }
+.shots figure { margin:0; text-align:center; }
+.shots img { display:block; width:100%; height:auto; border-radius:6% / 3.375%; border:1px solid var(--border); }
+.shots figcaption { margin-top:10px; font-size:16px; color:var(--muted); }
+.rem { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:22px; align-items:start; }
+.table { background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; margin:0; }
+.row { display:flex; justify-content:space-between; gap:16px; padding:14px 22px; border-top:1px solid var(--border); margin:0; }
+.row:first-child { border-top:0; }
+.row dt { font-weight:700; }
+.row dd { margin:0; color:var(--muted); font-size:16px; text-align:end; }
+.notes { display:grid; gap:14px; }
+.note { display:flex; gap:14px; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:16px 18px; }
+.note .ic { flex:none; width:26px; height:26px; color:var(--icon); margin-top:4px; }
+.note h3 { margin:0; font-size:17px; }
+.note p { margin:2px 0 0; color:var(--muted); font-size:15px; }
+.src { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.src .card h3 { margin-top:0; }
+.faq { max-width:780px; margin:0 auto; display:grid; gap:12px; }
+.faq details { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:4px 22px; }
+.faq summary { cursor:pointer; font-weight:700; padding:12px 0; list-style:none; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::before { content:"+"; display:inline-block; width:22px; color:var(--gold); font-weight:700; }
+.faq details[open] summary::before { content:"−"; }
+.faq p { margin:0 0 14px; padding-inline-start:22px; color:var(--muted); font-size:16px; }
+.doc { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:8px 28px 24px; margin:32px 0 24px; }
 .doc h1 { font-family:"Aref Ruqaa", serif; font-size:40px; margin:16px 0 8px; }
 .doc h2 { font-size:22px; margin:28px 0 6px; }
 .doc code { font-size:15px; direction:ltr; unicode-bidi:embed; }
-footer { border-top:1px solid var(--border); margin-top:48px; padding:22px 0 36px; color:var(--muted); font-size:15px; text-align:center; }
-footer a { margin:0 10px; }
+footer.ft { margin-top:72px; border-top:1px solid var(--border); padding:28px 0 40px; text-align:center; color:var(--muted); font-size:15px; }
+.ft .fl { display:flex; justify-content:center; gap:22px; flex-wrap:wrap; margin-bottom:6px; }
+@media (max-width:760px) {
+  .wrap { padding:0 18px; }
+  .nav-in { justify-content:space-between; }
+  html.js .links, html.js .lang { display:none; }
+  html:not(.js) .nav-in { height:auto; flex-wrap:wrap; padding:10px 0; }
+  html:not(.js) .links { order:3; flex-basis:100%; overflow-x:auto; margin:0; }
+  html.js .menuBtn { display:inline-flex; }
+  .sheet.open { display:grid; gap:4px; padding:6px 18px 14px; }
+  .sheet a { display:block; color:var(--ink); padding:10px 14px; border-radius:12px; font-size:17px; }
+  .hero { grid-template-columns:1fr; text-align:center; padding:36px 0 20px; gap:28px; }
+  .hero h1 { font-size:60px; }
+  .lead { margin-inline:auto; }
+  .ctas { justify-content:center; }
+  .phone { width:230px; }
+  .grid3, .src { grid-template-columns:1fr; }
+  .shots { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .rem { grid-template-columns:1fr; }
+  .row { flex-direction:column; gap:0; }
+  .row dd { text-align:start; }
+  .s h2 { font-size:34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  .coin { transition:none; }
+  .veil.blink { animation:none; }
+}
 </style>
 </head>
 <body>
-<div class="wrap"><header class="top">
-  <a class="brand" href="../en/"><img src="../assets/mark.svg" alt=""><span>ذُخر</span></a>
-  <nav><a href="../" hreflang="ar">العربية</a></nav>
-</header></div>
-<main class="wrap">
-  <section class="hero">
-    <img src="../assets/mark.svg" alt="شعار ذُخر">
-    <h1>Zukhr · ذُخر</h1>
-    <p class="tag">Azkar and tasbeeh from the authentic Sunnah</p>
-    <p class="lead">It goes through your day with you, from waking to sleep: the morning, evening, after-prayer and sleep azkar, a tasbeeh counter, and spoken reminders at the right time. The app is in Arabic.</p>
-    <span class="store soon">Coming soon to Google Play</span>
-  </section>
-  <h2 class="section">What makes it different</h2>
-  <div class="grid">
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3-6 6 2 9-4s4-6 7-8"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="6" r="1.6"/></svg><h3>Your day's path</h3><p>The home screen is shaped like your day: waking, morning, after each prayer, evening, sleep. You see what is done and what is left.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9.5 10 2 2 3.5-3.5"/></svg><h3>Every zikr with its source</h3><p>Text from Hisn al-Muslim, grading checked on Dorar (الدرر السنية), Quran text from Tanzil. Only sahih and hasan items are shown, each card with its source.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="17.5" cy="8" r="2"/><circle cx="17.5" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6.5" cy="15" r="2"/><circle cx="6.5" cy="8" r="2"/></svg><h3>Tasbeeh counter</h3><p>The tasabeeh of the Sunnah, plus your own, kept clearly apart from them.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5 6.3 16A7.5 7.5 0 1 1 9 18.6z"/><path d="M9.5 10.5v2M12 9v5M14.5 10.5v2"/></svg><h3>Spoken reminders</h3><p>Morning, evening and sleep azkar, the five prayers, Jumu'ah and Surat al-Kahf, in a calm male voice: «صوت ذُخر».</p></div>
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><h3>In your own voice</h3><p>Record any reminder in your own voice and hear that instead.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Offline, no account</h3><p>Everything stays on your phone: prayer times are calculated on the phone from your city, and finding your location is optional and needs no internet. No ads, no tracking, and the app does not even request internet access.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.9-9-7.9z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg><h3>Your style</h3><p>Light and dark mode, four themes, fonts and sizes for the azkar, and backgrounds.</p></div>
+<div class="veil" aria-hidden="true"></div>
+<header class="nav">
+<div class="wrap nav-in">
+  <a class="brand" href="./" aria-label="Zukhr — home"><img src="../assets/mark.svg" alt=""><span>ذُخر</span></a>
+  <nav class="links" aria-label="Page sections"><a href="#features" data-sec="features">Features</a><a href="#shots" data-sec="shots">Screenshots</a><a href="#reminders" data-sec="reminders">Reminders</a><a href="#sources" data-sec="sources">Sources</a><a href="#faq" data-sec="faq">FAQ</a><a href="privacy.html">Privacy</a></nav>
+  <div class="tools">
+    <a class="lang" href="../" hreflang="ar">العربية</a>
+    <button class="tgl" id="theme" type="button" data-to-dark="Switch to dark mode" data-to-light="Switch to light mode" aria-label="Switch to dark mode"><span class="coin"><span class="face"><svg class="tg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="face back"><svg class="tg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></span></button>
+    <button class="menuBtn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><svg class="tg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+</div>
+<nav class="sheet" id="sheet" aria-label="Page sections"><a href="#features" data-sec="features">Features</a><a href="#shots" data-sec="shots">Screenshots</a><a href="#reminders" data-sec="reminders">Reminders</a><a href="#sources" data-sec="sources">Sources</a><a href="#faq" data-sec="faq">FAQ</a><a href="privacy.html">Privacy</a><a href="../" hreflang="ar">العربية</a></nav>
+</header>
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <h1>Zukhr · ذُخر</h1>
+      <p class="tag">Azkar and tasbeeh from the authentic Sunnah</p>
+      <p class="lead">It goes through your day with you, from waking to sleep: the morning, evening, after-prayer and sleep azkar, a tasbeeh counter, and spoken reminders at the right time. The app is in Arabic.</p>
+      <div class="ctas"><span class="btn soon">Coming soon to Google Play</span><a class="btn ghost" href="#features">See the features</a></div>
+    </div>
+    <div class="phone"><img class="l" src="../assets/shots/home.webp" width="540" height="960" alt="The Zukhr home screen"><img class="d" src="../assets/shots/home-dark.webp" width="540" height="960" alt="The Zukhr home screen"></div>
+  </section>
+  <section class="s" id="features" aria-labelledby="h-features">
+    <h2 id="h-features">What makes it different</h2>
+    <p class="sub">Everything in the app, in nine points.</p>
+    <div class="grid3"><div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3-6 6 2 9-4s4-6 7-8"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="6" r="1.6"/></svg><h3>Your day's path</h3><p>The home screen is shaped like your day: waking, morning, after each prayer, evening, sleep. You see what is done, what is left, and when each part is due.</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9.5 10 2 2 3.5-3.5"/></svg><h3>Every zikr with its source</h3><p>Text from Hisn al-Muslim, grading checked on Dorar (الدرر السنية), Quran text from Tanzil. Only sahih and hasan items are shown, each card with its source.</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/><circle cx="12" cy="12" r="2.2"/></svg><h3>Focus mode</h3><p>Each zikr alone on a calm screen, with a ring around it that counts for you, so counting never takes you away from the meaning.</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="17.5" cy="8" r="2"/><circle cx="17.5" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6.5" cy="15" r="2"/><circle cx="6.5" cy="8" r="2"/></svg><h3>Tasbeeh counter</h3><p>The tasabeeh of the Sunnah, plus your own, kept clearly apart from them, with a daily reminder if you want one.</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5 6.3 16A7.5 7.5 0 1 1 9 18.6z"/><path d="M9.5 10.5v2M12 9v5M14.5 10.5v2"/></svg><h3>Spoken reminders</h3><p>The azkar, the five prayers, Jumu'ah and Surat al-Kahf, and «صلِّ على محمد» and «اذكر الله» through the day, in a calm male voice: «صوت ذُخر».</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg><h3>Prayer times</h3><p>Pick your city or use your location; the calculation method is chosen for your country, with the Hijri date. Everything else sits under Advanced settings.</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/></svg><h3>My progress</h3><p>A daily tally of the azkar you completed, on one page.</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Offline, no account</h3><p>Everything stays on your phone: prayer times are calculated on the phone, and using your location is optional. No ads, no tracking, and the app does not even request internet access.</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.9-9-7.9z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg><h3>Your style</h3><p>Light and dark mode, four themes, fonts and sizes for the azkar, and backgrounds.</p></div></div>
+  </section>
+  <section class="s" id="shots" aria-labelledby="h-shots">
+    <h2 id="h-shots">Screenshots</h2>
+    <p class="sub">From the current version, as it looks on a phone.</p>
+    <div class="shots"><figure><img src="../assets/shots/home.webp" width="540" height="960" loading="lazy" alt="Zukhr screenshot: Your day"><figcaption>Your day</figcaption></figure><figure><img src="../assets/shots/hadith.webp" width="540" height="960" loading="lazy" alt="Zukhr screenshot: A hadith with its source and grade"><figcaption>A hadith with its source and grade</figcaption></figure><figure><img src="../assets/shots/tasbeeh.webp" width="540" height="960" loading="lazy" alt="Zukhr screenshot: Tasbeeh"><figcaption>Tasbeeh</figcaption></figure><figure><img src="../assets/shots/home-dark.webp" width="540" height="960" loading="lazy" alt="Zukhr screenshot: Your day, dark mode"><figcaption>Your day, dark mode</figcaption></figure></div>
+  </section>
+  <section class="s" id="reminders" aria-labelledby="h-reminders">
+    <h2 id="h-reminders">Reminders</h2>
+    <p class="sub">The times the app starts with; you can change every one of them in the app.</p>
+    <div class="rem"><dl class="table"><div class="row"><dt>Morning azkar</dt><dd>30 minutes after the Fajr adhan</dd></div><div class="row"><dt>Evening azkar</dt><dd>30 minutes after the Asr adhan</dd></div><div class="row"><dt>The five prayers</dt><dd>10 minutes before each adhan: <bdi lang="ar" class="nb">«اقتربت صلاة الفجر»</bdi>…</dd></div><div class="row"><dt>Jumu'ah</dt><dd>Friday, 1 hour before the Dhuhr adhan</dd></div><div class="row"><dt>Surat al-Kahf</dt><dd>Friday, 10 am</dd></div><div class="row"><dt>Salat on the Prophet ﷺ</dt><dd>Every 2 hours, 8 am to 10 pm</dd></div><div class="row"><dt>«اذكر الله»</dt><dd>Every 3 hours, 9 am to 9 pm</dd></div><div class="row"><dt>Sleep azkar</dt><dd>11 pm, off until you turn it on</dd></div></dl><div class="notes"><div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><div><h3>Every time is yours</h3><p>Turn any reminder on or off and change its time on the Reminders screen.</p></div></div><div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5h4"/></svg><div><h3>15 minutes between reminders</h3><p>Two sounds never come back to back: «صلِّ على محمد» and «اذكر الله» wait 15 minutes after any reminder close to them.</p></div></div><div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><div><h3>Full screen, optional</h3><p>Turn it on and a reminder opens Zukhr's screen while the phone is locked. While you use the phone it stays a notification at the top.</p></div></div><div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><div><h3>In your own voice</h3><p>Record any reminder in your own voice and hear that instead of «صوت ذُخر».</p></div></div></div></div>
+  </section>
+  <section class="s" id="sources" aria-labelledby="h-sources">
+    <h2 id="h-sources">Sources</h2>
+    <p class="sub">No zikr without a source, and only sahih or hasan hadith.</p>
+    <div class="src"><div class="card"><h3>Azkar text</h3><p>The book Hisn al-Muslim.</p></div><div class="card"><h3>Each hadith's grade</h3><p>Dorar (dorar.net); only sahih and hasan are shown.</p></div><div class="card"><h3>Quran text</h3><p>The Tanzil project (tanzil.net).</p></div><div class="card"><h3>Prayer times and city names</h3><p>Calculated on the phone with the Adhan library; cities from GeoNames.</p></div></div>
+  </section>
+  <section class="s" id="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">FAQ</h2>
+    <div class="faq"><details open><summary>Is the app free?</summary><p>Yes, free, with no ads and no subscription.</p></details><details><summary>Does it need the internet or an account?</summary><p>No. Everything works on your phone, and the app does not even request internet access.</p></details><details><summary>Why is a reminder sometimes a few minutes late?</summary><p>Allow Zukhr "Alarms & reminders" (exact alarms) in the phone's settings; without it Android may delay it a little.</p></details><details><summary>Why doesn't Zukhr's screen open when the phone is locked?</summary><p>The option is off until you turn it on in Reminders, and it needs full-screen notifications allowed for Zukhr in the phone's settings.</p></details><details><summary>I can't hear the reminder.</summary><p>Silent mode, sleep mode and Do Not Disturb silence reminders, as Android intends.</p></details></div>
+  </section>
 </main>
-<footer><div class="wrap">
-  <a href="./">Home</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:amrcs1992@gmail.com">Contact</a>
+<footer class="ft"><div class="wrap">
+  <div class="fl"><a href="./">Home</a><a href="privacy.html">Privacy policy</a><a href="mailto:amrcs1992@gmail.com">Contact</a><a href="../" hreflang="ar">العربية</a></div>
   <div>Zukhr for Android</div>
 </div></footer>
+<script>
+(function(){
+var d=document.documentElement,b=document.getElementById("theme"),v=document.querySelector(".veil"),rm=matchMedia("(prefers-reduced-motion: reduce)"),tm;
+function label(){b.setAttribute("aria-label",d.getAttribute("data-theme")==="dark"?b.dataset.toLight:b.dataset.toDark)}
+label();
+b.addEventListener("click",function(){
+  var next=d.getAttribute("data-theme")==="dark"?"light":"dark";
+  if(!rm.matches){d.classList.add("theming");v.classList.remove("blink");void v.offsetWidth;v.classList.add("blink");clearTimeout(tm);tm=setTimeout(function(){d.classList.remove("theming")},700)}
+  d.setAttribute("data-theme",next);try{localStorage.setItem("zukhr-theme",next)}catch(e){}label();
+});
+var m=document.getElementById("menu"),s=document.getElementById("sheet");
+function close(){s.classList.remove("open");m.setAttribute("aria-expanded","false")}
+m.addEventListener("click",function(){var o=s.classList.toggle("open");m.setAttribute("aria-expanded",o?"true":"false")});
+s.addEventListener("click",function(e){if(e.target.closest("a"))close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&s.classList.contains("open")){close();m.focus()}});
+var links=[].slice.call(document.querySelectorAll("a[data-sec]"));
+var ids=links.map(function(a){return a.dataset.sec}).filter(function(x,i,all){return all.indexOf(x)===i});
+var secs=ids.map(function(id){return document.getElementById(id)}).filter(Boolean);
+if(secs.length&&"IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;links.forEach(function(a){var on=a.dataset.sec===e.target.id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})})},{rootMargin:"-45% 0px -50% 0px"});
+  secs.forEach(function(x){io.observe(x)});
+}
+})();
+</script>
 </body>
 </html>
