@@ -78,13 +78,13 @@ T = {
             ("beads", "عدّاد التسبيح", "التسابيح الواردة في السنة، وتسابيح تضيفها بنفسك تظهر منفصلة عنها بوضوح، ويذكّرك بها كل يوم إن شئت."),
             ("speak", "تذكيرات بالصوت", "الأذكار والصلوات الخمس والجمعة والكهف، و«صلِّ على محمد» و«اذكر الله» على مدار اليوم، بصوت رجالي هادئ: «صوت ذُخر»."),
             ("clock", "مواقيت الصلاة", "اختر مدينتك أو استخدم موقعك، وتُختار طريقة الحساب حسب بلدك، مع التاريخ الهجري. وبقية الإعدادات تحت «إعدادات متقدمة»."),
-            ("chart", "إنجازي", "حصر يومي لما أتممته من الأذكار، تراه في صفحة واحدة."),
+            ("chart", "إنجازي", "تقويم هجري لشهرك يبيّن ما أتممته كل يوم، وسلسلة أيامك المتتالية، وخلاصة سنتك شهرًا بشهر. يُحفظ سجلّك كله على هاتفك."),
             ("shield", "بلا إنترنت ولا حساب", "كل شيء على هاتفك: المواقيت تُحسب على الهاتف، وتحديد موقعك اختياري. لا إعلانات، ولا تتبّع، ولا يطلب التطبيق إذن الإنترنت أصلًا."),
             ("palette", "يناسب ذوقك", "الوضع الفاتح والداكن، وأربعة ثيمات، وخطوط وأحجام للأذكار، وخلفيات."),
         ],
         "shots_title": "لقطات من التطبيق",
         "shots_sub": "من النسخة الحالية، كما تظهر على الهاتف.",
-        "shots": [("home", "يومي"), ("hadith", "حديث بمصدره ودرجته"), ("tasbeeh", "المسبحة"), ("home-dark", "يومي — الوضع الداكن")],
+        "shots": [("home", "يومي"), ("hadith", "حديث بمصدره ودرجته"), ("tasbeeh", "المسبحة"), ("progress-month", "إنجازي — الشهر"), ("progress-year", "إنجازي — السنة"), ("home-dark", "يومي — الوضع الداكن")],
         "shot_alt": "لقطة من ذُخر: ",
         "reminders_title": "التذكيرات",
         "reminders_sub": "الأوقات التي يبدأ بها التطبيق، وكلها تتغيّر من داخله.",
@@ -153,13 +153,13 @@ T = {
             ("beads", "Tasbeeh counter", "The tasabeeh of the Sunnah, plus your own, kept clearly apart from them, with a daily reminder if you want one."),
             ("speak", "Spoken reminders", "The azkar, the five prayers, Jumu'ah and Surat al-Kahf, and «صلِّ على محمد» and «اذكر الله» through the day, in a calm male voice: «صوت ذُخر»."),
             ("clock", "Prayer times", "Pick your city or use your location; the calculation method is chosen for your country, with the Hijri date. Everything else sits under Advanced settings."),
-            ("chart", "My progress", "A daily tally of the azkar you completed, on one page."),
+            ("chart", "My progress", "A Hijri calendar of your month showing what you completed each day, your streak of days in a row, and your year month by month. Your whole history stays on your phone."),
             ("shield", "Offline, no account", "Everything stays on your phone: prayer times are calculated on the phone, and using your location is optional. No ads, no tracking, and the app does not even request internet access."),
             ("palette", "Your style", "Light and dark mode, four themes, fonts and sizes for the azkar, and backgrounds."),
         ],
         "shots_title": "Screenshots",
         "shots_sub": "From the current version, as it looks on a phone.",
-        "shots": [("home", "Your day"), ("hadith", "A hadith with its source and grade"), ("tasbeeh", "Tasbeeh"), ("home-dark", "Your day, dark mode")],
+        "shots": [("home", "Your day"), ("hadith", "A hadith with its source and grade"), ("tasbeeh", "Tasbeeh"), ("progress-month", "My progress: the month"), ("progress-year", "My progress: the year"), ("home-dark", "Your day, dark mode")],
         "shot_alt": "Zukhr screenshot: ",
         "reminders_title": "Reminders",
         "reminders_sub": "The times the app starts with; you can change every one of them in the app.",
@@ -264,7 +264,7 @@ section.s { padding:56px 0 8px; scroll-margin-top:80px; }
 .card .ic { width:30px; height:30px; color:var(--icon); }
 .card h3 { margin:10px 0 4px; font-size:20px; }
 .card p { margin:0; color:var(--muted); font-size:16px; }
-.shots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; }
+.shots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; max-width:900px; margin-inline:auto; }
 .shots figure { margin:0; text-align:center; }
 .shots img { display:block; width:100%; height:auto; border-radius:6% / 3.375%; border:1px solid var(--border); }
 .shots figcaption { margin-top:10px; font-size:16px; color:var(--muted); }
