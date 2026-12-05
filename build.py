@@ -13,6 +13,13 @@ sources and FAQ.
 import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+
+
+def shot(prefix, name):
+    """A screenshot's link with its content hash: a replaced shot gets a new link, so no browser keeps the old one."""
+    import hashlib
+    with open(os.path.join(ROOT, "assets", "shots", name + ".webp"), "rb") as f:
+        return f"{prefix}assets/shots/{name}.webp?v={hashlib.sha256(f.read()).hexdigest()[:10]}"
 PLAY = "https://play.google.com/store/apps/details?id=com.zukhr.app"
 CONTACT = "amrcs1992@gmail.com"
 # Until the app is public on Google Play, the store button reads "coming soon" and does not link.
@@ -421,7 +428,7 @@ def index(lang):
     other = "en/" if lang == "ar" else "../"
     cards = "".join(f'<div class="card">{icon(i)}<h3>{h}</h3><p>{p}</p></div>' for i, h, p in t["features"])
     shots = "".join(
-        f'<figure><img src="{prefix}assets/shots/{k}.webp" width="540" height="960" loading="lazy" alt="{t["shot_alt"]}{c}"><figcaption>{c}</figcaption></figure>'
+        f'<figure><img src="{shot(prefix, k)}" width="540" height="960" loading="lazy" alt="{t["shot_alt"]}{c}"><figcaption>{c}</figcaption></figure>'
         for k, c in t["shots"]
     )
     rows = "".join(f'<div class="row"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in t["reminders"])
@@ -438,7 +445,7 @@ def index(lang):
       <p class="lead">{t['lead']}</p>
       <div class="ctas">{store_button(t)}<a class="btn ghost" href="#features">{t['discover']}</a></div>
     </div>
-    <div class="phone"><img class="l" src="{prefix}assets/shots/home.webp" width="540" height="960" alt="{t['hero_alt']}"><img class="d" src="{prefix}assets/shots/home-dark.webp" width="540" height="960" alt="{t['hero_alt']}"></div>
+    <div class="phone"><img class="l" src="{shot(prefix, 'home')}" width="540" height="960" alt="{t['hero_alt']}"><img class="d" src="{shot(prefix, 'home-dark')}" width="540" height="960" alt="{t['hero_alt']}"></div>
   </section>
   <section class="s" id="features" aria-labelledby="h-features">
     <h2 id="h-features">{t['features_title']}</h2>
