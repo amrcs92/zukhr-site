@@ -82,7 +82,7 @@ section.s { padding:56px 0 8px; scroll-margin-top:80px; }
 .note .ic { flex:none; width:26px; height:26px; color:var(--icon); margin-top:4px; }
 .note h3 { margin:0; font-size:17px; }
 .note p { margin:2px 0 0; color:var(--muted); font-size:15px; }
-.src { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.src { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; }
 .src .card h3 { margin-top:0; }
 .faq { max-width:780px; margin:0 auto; display:grid; gap:12px; }
 .faq details { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:4px 22px; }
@@ -141,7 +141,7 @@ footer.ft { margin-top:72px; border-top:1px solid var(--border); padding:28px 0 
 </header>
 <main class="wrap"><article class="doc">
       <h1>Privacy policy</h1>
-      <p>Effective 30 November 2026. This policy explains how the Zukhr (ذُخر) Android app (package <code>com.zukhr.app</code>) handles your information.</p>
+      <p>Effective 12 December 2026. This policy explains how the Zukhr (ذُخر) Android app (package <code>com.zukhr.app</code>) handles your information.</p>
 
       <h2>In short</h2>
       <ul>
@@ -155,17 +155,19 @@ footer.ft { margin-top:72px; border-top:1px solid var(--border); padding:28px 0 
       <ul>
         <li>your settings: mode, theme, font and background;</li>
         <li>your city and prayer-time calculation settings;</li>
-        <li>your reminder settings;</li>
+        <li>your reminder and azan settings;</li>
         <li>which azkar and tasabeeh you completed on each day;</li>
         <li>the tasabeeh you add yourself;</li>
         <li>your voice recordings, if you make any.</li>
       </ul>
+      <p>If you choose an azan file from your phone, the app keeps a copy of it on your phone only, and never sends it anywhere.</p>
       <p>Uninstalling the app deletes all of it.</p>
 
       <h2>Permissions</h2>
       <ul>
-        <li><strong>Notifications and exact alarms:</strong> to deliver the reminders you turn on, on time.</li>
-        <li><strong>Run at start-up:</strong> only to schedule the reminders again after the phone restarts.</li>
+        <li><strong>Notifications and exact alarms:</strong> to deliver the reminders you turn on, and the azan, on time.</li>
+        <li><strong>Run at start-up:</strong> only to schedule the reminders and the azan again after the phone restarts.</li>
+        <li><strong>Playing the azan:</strong> when you turn on «الأذان», the app plays it itself at each prayer's time, with a notification that has «إيقاف» (stop), until the azan ends or you stop it. Nothing is collected with it.</li>
         <li><strong>Full-screen notifications (optional):</strong> when you turn on «ملء الشاشة والهاتف مقفل» (full screen when locked), the reminders for the prayers and the morning, evening and sleep azkar open a full screen on a locked phone. Nothing is collected with it.</li>
         <li><strong>Approximate location (optional):</strong>
           <ul>
@@ -191,7 +193,7 @@ footer.ft { margin-top:72px; border-top:1px solid var(--border); padding:28px 0 
         <li>what you completed;</li>
         <li>your own tasabeeh.</li>
       </ul>
-      <p>This lets them come back on a new phone. Your voice recordings are not copied. The copy is in your own account, and the developer has no access to it. You can turn backup off in your phone's settings.</p>
+      <p>This lets them come back on a new phone. Your voice recordings and the azan files you choose are not copied. The copy is in your own account, and the developer has no access to it. You can turn backup off in your phone's settings.</p>
 
       <h2>Sharing</h2>
       <p>When you tap «شارك ذُخر» (share), the app hands a short message with the app's Google Play link to the app you choose, and nothing else.</p>
